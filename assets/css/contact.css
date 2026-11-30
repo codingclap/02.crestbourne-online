@@ -111,8 +111,8 @@
 .contact-intro__subtitle {
   margin: 0 auto;
   font-family: var(--font-primary, 'Inter', sans-serif);
-  font-size: clamp(0.875rem, 1.35vw, 0.975rem);
-  font-weight: var(--fw-medium, 500);
+  font-size: clamp(0.85rem, 2vw, 0.875rem);
+  font-weight: var(--fw-medium);
   line-height: 1.65;
   color: #222;
 }
@@ -406,7 +406,7 @@
   font-family: var(--font-primary, 'Inter', sans-serif);
   font-size: clamp(0.875rem, 1.3vw, 0.95rem);
   font-weight: var(--fw-regular, 400);
-  line-height: 1.68;
+  line-height: 1.60;
   color: var(--color-white-muted, rgba(255, 255, 255, 0.78));
 }
 
@@ -457,7 +457,7 @@
 .chapter-enquiry {
   position: relative;
   padding: 6.5rem 0 5.5rem;
-  background-color: var(--color-secondary, #1E313B);
+  background-color: var(--color-secondary);
   color: var(--color-white, #FFFFFF);
   overflow: hidden;
 }
@@ -521,7 +521,7 @@
 }
 
 .chapter-enquiry__input::placeholder {
-  color: #fff; 
+  color: #fff;
 }
 
 .chapter-enquiry__input:focus {
@@ -619,7 +619,7 @@
 .chapter-enquiry__whatsapp-text {
   font-family: var(--font-primary, 'Inter', sans-serif);
   font-size: clamp(0.90rem, 1.8vw, 1.125rem);
-  font-weight: var(--fw-regular, 400);
+  font-weight: 300;
   color: rgba(255, 255, 255, 1);
 }
 
@@ -660,15 +660,17 @@
 
 .chapter-enquiry__submit:hover {
   background-color: var(--color-primary, #C1A470);
-  color: var(--color-secondary, #1E313B); 
+  color: var(--color-secondary, #1E313B);
 }
 
 .chapter-enquiry__submit:hover svg {
   transform: translateX(2px);
 }
+
 .chapter-enquiry__submit:hover svg path {
-    fill: var(--color-dark);
+  fill: var(--color-dark);
 }
+
 /* Responsive Breakpoints */
 @media (max-width: 991.98px) {
   .chapter-enquiry {

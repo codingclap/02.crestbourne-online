@@ -582,7 +582,8 @@
 }
 
 .offplan-list__meta-icon {
-    width: 17px;
+    width: 19px;
+    height: 18px;
     color: var(--color-secondary);
 }
 
@@ -599,7 +600,7 @@
     margin: 0;
     font-family: var(--font-secondary);
     font-size: clamp(1.5rem, 2.3vw, 2.2rem);
-    font-weight: var(--fw-semibold);
+    font-weight: var(--fw-medium);
     line-height: 1.1;
     color: var(--color-secondary);
     letter-spacing: -0.48px;
@@ -1642,10 +1643,6 @@
     color: #fff;
 }
 
-.consultation-form__input:hover {
-    border-color: rgba(193, 164, 112, 0.35);
-}
-
 .consultation-form__input:focus {
     outline: none;
     border-color: var(--color-primary);
@@ -1663,9 +1660,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-     transition: background-color var(--transition-base, 0.3s ease),
-    color var(--transition-base, 0.3s ease),
-    transform var(--transition-smooth, 0.3s ease);
+    transition: background-color var(--transition-base, 0.3s ease),
+        color var(--transition-base, 0.3s ease),
+        transform var(--transition-smooth, 0.3s ease);
 }
 
 .consultation-form__submit:hover,
@@ -1675,11 +1672,13 @@
 }
 
 .consultation-form__submit svg {
-    transition: transform var(--transition-base, 0.3s ease); 
+    transition: transform var(--transition-base, 0.3s ease);
 }
-.consultation-form__submit:hover svg { 
-     transform: translateX(2px);
+
+.consultation-form__submit:hover svg {
+    transform: translateX(2px);
 }
+
 .consultation-form__submit:hover svg path {
     fill: var(--color-dark);
 }
@@ -1697,7 +1696,7 @@
     font-family: var(--font-primary);
     font-size: clamp(0.90rem, 1.8vw, 1.125rem);
     font-weight: var(--fw-regular);
-    color: #fff;
+    color: rgba(255, 255, 255, 1);
 }
 
 .consultation-section__whatsapp-link {
