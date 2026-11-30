@@ -806,7 +806,7 @@
     font-family: var(--font-primary);
     font-size: clamp(0.875rem, 3.2vw, 1rem);
     font-weight: var(--fw-regular);
-    line-height: 1.72;
+    line-height: 1.7;
     color: var(--color-white-muted);
 }
 

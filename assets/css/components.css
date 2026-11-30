@@ -249,13 +249,14 @@
 
 .site-navigation__toggle-line {
   width: 100%;
-  height: 1.5px;
+  height: 1.7px;
   background-color: var(--color-white);
   transition: transform var(--transition-base), opacity var(--transition-base);
 }
 
 .site-navigation__toggle[aria-expanded="true"] .site-navigation__toggle-line:nth-child(1) {
   transform: translateY(6.5px) rotate(45deg);
+      background: #fff;
 }
 
 .site-navigation__toggle[aria-expanded="true"] .site-navigation__toggle-line:nth-child(2) {
@@ -264,6 +265,7 @@
 
 .site-navigation__toggle[aria-expanded="true"] .site-navigation__toggle-line:nth-child(3) {
   transform: translateY(-6.5px) rotate(-45deg);
+      background: #fff;
 }
 
 .site-navigation__mobile-cta {

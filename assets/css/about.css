@@ -151,7 +151,7 @@
   font-family: var(--font-primary);
   font-size: clamp(0.875rem, 1.5vw, 1rem);
   font-weight: var(--fw-medium);
-  line-height: 1.72;
+  line-height: 1.7;
   color: var(--color-text);
 }
 
@@ -390,7 +390,7 @@
   font-family: var(--font-primary);
   font-size: clamp(0.875rem, 1.4vw, 0.96rem);
   font-weight: var(--fw-regular);
-  line-height: 1.68;
+  line-height: 1.7;
   color: var(--color-white-muted);
 }
 
@@ -607,7 +607,7 @@
   font-family: var(--font-primary);
   font-size: clamp(1rem, 1.4vw, 2rem);
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--color-dark, #162933);
 }
 
