@@ -166,37 +166,10 @@
     <!-- ==========================================================================
    OFF-PLAN PROJECTS CATALOGUE & STATIC TILES  
    ========================================================================== -->
-    <!-- Icon sprite -->
+
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <symbol id="i-home" viewBox="0 0 24 24">
-            <path d="M3 11.5 12 4l9 7.5" />
-            <path d="M5.5 10v9.5h13V10" />
-            <path d="M10 19.5v-5h4v5" />
-        </symbol>
-        <symbol id="i-area" viewBox="0 0 24 24">
-            <rect x="3.5" y="3.5" width="7" height="7" rx="1.6" />
-            <rect x="13.5" y="3.5" width="7" height="7" rx="1.6" />
-            <rect x="3.5" y="13.5" width="7" height="7" rx="1.6" />
-            <rect x="13.5" y="13.5" width="7" height="7" rx="1.6" />
-        </symbol>
-        <symbol id="i-bed" viewBox="0 0 24 24">
-            <path d="M3 18V6" />
-            <path d="M3 14h18v4" />
-            <path d="M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5" />
-            <circle cx="7" cy="11" r="1.6" />
-        </symbol>
-        <symbol id="i-bath" viewBox="0 0 24 24">
-            <path d="M3 12h18v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-2z" />
-            <path d="M6 12V6.5A2.5 2.5 0 0 1 8.5 4 2.5 2.5 0 0 1 11 6.5" />
-            <path d="m7 18-1 2M17 18l1 2" />
-        </symbol>
         <symbol id="i-chev" viewBox="0 0 24 24">
             <path d="m6 9 6 6 6-6" />
-        </symbol>
-        <symbol id="i-filter" viewBox="0 0 24 24">
-            <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
-            <circle cx="16" cy="7" r="2.2" />
-            <circle cx="8" cy="17" r="2.2" />
         </symbol>
     </svg>
 
@@ -217,7 +190,7 @@
                 <p class="offplan__eyebrow">Dubai Property · A Considered Perspective</p>
                 <h2 class="offplan__subtitle">Find Your Next Opportunity.</h2>
 
-                <!-- Search pill -->
+                <!-- 2-Column Search Pill (No Filters Button) -->
                 <form class="offplan__search" id="offplanForm" role="search" novalidate>
                     <label class="offplan__search-field">
                         <span class="sr-only">Search projects</span>
@@ -228,52 +201,40 @@
                     <div class="offplan__type">
                         <div data-key="type" data-variant="light"></div>
                     </div>
-                    <button type="button" class="offplan__filter-btn" id="offplanFilterBtn" aria-expanded="false"
-                        aria-controls="offplanFilters">
-                        <svg class="ico" aria-hidden="true">
-                            <use href="#i-filter" />
-                        </svg>
-                        <span>Filters</span>
-                        <span class="offplan__filter-count" id="offplanFilterCount" hidden>0</span>
-                    </button>
                 </form>
+            </div>
 
-                <!-- Advanced filters (dark panel) -->
-                <div class="offplan__filters" id="offplanFilters" hidden>
-                    <div class="offplan__filters-grid">
-                        <div data-key="status"></div>
-                        <div data-key="type"></div>
-                        <div data-key="area"></div>
-                        <div data-key="dev"></div>
-                        <div data-key="beds"></div>
+            <!-- Toolbar Above Cards: Left Count + Right Separate Category & Price Sort Filters -->
+            <div class="offplan__toolbar">
+                <p class="offplan__count" id="offplanCount" aria-live="polite">Showing 6 of 12 projects</p>
 
-                        <div data-key="minPrice"></div>
-                        <div data-key="maxPrice"></div>
-                        <div data-key="minSize"></div>
-                        <div data-key="maxSize"></div>
-                        <div data-key="yield"></div>
+                <div class="offplan__toolbar-actions">
+                    <div class="offplan__sort">
+                        <!-- <span class="offplan__sort-label" id="offplanTagLabel">Category</span> -->
+                        <div class="offplan__sort-dd" data-key="tag" data-variant="dark"></div>
                     </div>
 
-                    <div class="offplan__filters-foot">
-                        <label class="offplan__check">
-                            <input type="checkbox" id="offplanVisa">
-                            <span>Golden Visa</span>
-                        </label>
-                        <button type="button" class="offplan__clear" id="offplanClear">Clear all</button>
+                    <div class="offplan__sort">
+                        <!-- <span class="offplan__sort-label" id="offplanSortLabel">Sort by</span> -->
+                        <div class="offplan__sort-dd" data-key="sort" data-variant="dark"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Cards are rendered by offplan.js -->
+            <!-- Cards Grid -->
             <div class="offplan__grid" id="offplanGrid"></div>
 
+            <!-- Infinite Scroll Sentinel & Loader -->
+            <div class="offplan__loader" id="offplanLoader" hidden>Loading more projects…</div>
+            <div class="offplan__sentinel" id="offplanSentinel" aria-hidden="true"></div>
+
+            <!-- Empty State -->
             <div class="offplan__empty" id="offplanEmpty" hidden>
-                <p class="offplan__empty-title">No projects match your filters.</p>
-                <button type="button" class="offplan__clear offplan__clear--dark" id="offplanReset">Clear all
-                    filters</button>
+                <p class="offplan__empty-title">No projects match your search.</p>
+                <button type="button" class="offplan__clear offplan__clear--dark" id="offplanReset">Clear
+                    search</button>
             </div>
 
-            <p class="sr-only" id="offplanStatus" aria-live="polite"></p>
         </div>
     </section>
     <!-- ==========================================================================
@@ -626,309 +587,13 @@
 
     <!-- Bootstrap 5.3.3 Bundle JS -->
     <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/offplan.js"></script>
 
     <!-- Custom Vanilla JS -->
     <script src="assets/js/main.js"></script>
     <script src="assets/js/aos.js"></script>
 
-    <script>
-        (() => {
-            'use strict';
 
-            const root = document.getElementById('offplan');
-            if (!root) return;
-
-            /* ------------------------------------------------------------------
-               SAMPLE DATA: replace with your own (PHP json_encode / fetch()).
-               `img` = image URL. Leave '' to show the gradient placeholder.
-               status: launch | construction | handover
-               ------------------------------------------------------------------ */
-            const PROJECTS = [
-                { unit: '1 BR', name: 'Binghatti Skyfall', price: 1300000, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Binghatti', beds: 1, baths: 2, size: 780, yield: 7.2, status: 'launch', theme: 'haze', img: '', url: '#' },
-                { unit: 'Studio', name: 'Binghatti Flare', price: 856000, type: 'Apartments', area: 'Business Bay', dev: 'Binghatti', beds: 0, baths: 1, size: 430, yield: 7.9, status: 'construction', theme: 'night', img: '', url: '#' },
-                { unit: 'Apartment in', name: 'Eltera Views', price: 2265828, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Eltera', beds: 3, baths: 3, size: 1640, yield: 6.4, status: 'handover', theme: 'interior', img: '', url: '#' },
-                { unit: '2 BR', name: 'Azure Heights', price: 1780000, type: 'Apartments', area: 'Dubai Marina', dev: 'Sobha', beds: 2, baths: 2, size: 1180, yield: 6.8, status: 'construction', theme: 'dusk', img: '', url: '#' },
-                { unit: '4 BR Villa', name: 'Palm Horizon', price: 7450000, type: 'Villas', area: 'Palm Jumeirah', dev: 'Nakheel', beds: 4, baths: 5, size: 5200, yield: 5.1, status: 'launch', theme: 'sand', img: '', url: '#' },
-                { unit: '3 BR Townhouse', name: 'Creekside Terrace', price: 2980000, type: 'Townhouses', area: 'Dubai Creek Harbour', dev: 'Emaar', beds: 3, baths: 4, size: 2150, yield: 5.8, status: 'construction', theme: 'haze', img: '', url: '#' },
-                { unit: '1 BR', name: 'Harbour Point', price: 1120000, type: 'Apartments', area: 'Downtown Dubai', dev: 'Damac', beds: 1, baths: 1, size: 690, yield: 7.0, status: 'handover', theme: 'night', img: '', url: '#' },
-                { unit: 'Penthouse', name: 'Skyline Gardens', price: 5900000, type: 'Penthouses', area: 'Downtown Dubai', dev: 'Emaar', beds: 4, baths: 5, size: 3900, yield: 4.9, status: 'launch', theme: 'interior', img: '', url: '#' },
-                { unit: '2 BR', name: 'Marina Crest', price: 1540000, type: 'Apartments', area: 'JVC', dev: 'Damac', beds: 2, baths: 3, size: 1050, yield: 8.1, status: 'construction', theme: 'dusk', img: '', url: '#' }
-            ];
-
-            /* ---------- Filter field config ---------- */
-            const short = n => (n >= 1e6 ? `AED ${n / 1e6}M` : `AED ${n / 1e3}K`);
-            const priceOpts = [500000, 750000, 1000000, 1500000, 2000000, 3000000, 5000000, 10000000].map(v => [String(v), short(v)]);
-            const sizeOpts = [400, 600, 800, 1000, 1500, 2000, 3000, 5000].map(v => [String(v), `${v.toLocaleString('en-US')} sq ft`]);
-            const list = arr => arr.map(v => [v, v]);
-
-            const FIELDS = {
-                status: { multi: true, placeholder: 'Project status', options: [['launch', 'New launch'], ['construction', 'Under construction'], ['handover', 'Nearing handover']] },
-                type: { placeholder: 'Property Type', any: 'All types', options: list(['Apartments', 'Villas', 'Townhouses', 'Penthouses']) },
-                area: { placeholder: 'Any area', any: 'Any area', options: list(['Dubai Creek Harbour', 'Business Bay', 'Downtown Dubai', 'Dubai Marina', 'Palm Jumeirah', 'JVC']) },
-                dev: { placeholder: 'All developers', any: 'All developers', options: list(['Binghatti', 'Damac', 'Eltera', 'Emaar', 'Nakheel', 'Sobha']) },
-                beds: { placeholder: 'Bedrooms', any: 'Any bedrooms', options: [['0', 'Studio'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5+']] },
-                minPrice: { placeholder: 'Min price', any: 'No min', options: priceOpts },
-                maxPrice: { placeholder: 'Max price', any: 'No max', options: priceOpts },
-                minSize: { placeholder: 'Min size', any: 'No min', options: sizeOpts },
-                maxSize: { placeholder: 'Max size', any: 'No max', options: sizeOpts },
-                yield: { placeholder: 'Any yield', any: 'Any yield', options: [['5', '5%+'], ['6', '6%+'], ['7', '7%+'], ['8', '8%+']] }
-            };
-
-            const PANEL_KEYS = ['status', 'type', 'area', 'dev', 'beds', 'minPrice', 'maxPrice', 'minSize', 'maxSize', 'yield'];
-            const GOLDEN_VISA_MIN = 2000000;
-
-            const initialState = () => ({
-                q: '', status: [], type: '', area: '', dev: '', beds: '',
-                minPrice: '', maxPrice: '', minSize: '', maxSize: '', yield: '', visa: false
-            });
-            const state = initialState();
-
-            /* ---------- Helpers ---------- */
-            const $ = (s, r = document) => r.querySelector(s);
-            const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-            const fmt = n => new Intl.NumberFormat('en-US').format(n);
-            const icon = id => `<svg class="ico" aria-hidden="true"><use href="#${id}"/></svg>`;
-
-            /* ---------- Dropdown component (single + multi, keyboard accessible) ---------- */
-            const registry = {};      // key -> [instances]  (lets the pill + panel "Property Type" stay in sync)
-            const allDropdowns = [];
-
-            function closeAll(except) {
-                allDropdowns.forEach(d => { if (d !== except) d.close(false); });
-            }
-
-            function createDropdown(el) {
-                const key = el.dataset.key;
-                const cfg = FIELDS[key];
-                const multi = !!cfg.multi;
-                const uid = `dd-${key}-${(registry[key] = registry[key] || []).length}`;
-                const opts = multi ? cfg.options : [['', cfg.any], ...cfg.options];
-
-                el.classList.add('dd');
-                if (el.dataset.variant === 'light') el.classList.add('dd--light');
-
-                el.innerHTML = `
-            <button type="button" class="dd__btn" id="${uid}-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="${uid}-menu">
-                <span class="dd__label"></span>
-                <span class="dd__count" hidden></span>
-                <svg class="ico dd__chev" aria-hidden="true"><use href="#i-chev"/></svg>
-            </button>
-            <ul class="dd__menu" id="${uid}-menu" role="listbox" tabindex="-1" aria-labelledby="${uid}-btn"${multi ? ' aria-multiselectable="true"' : ''} hidden></ul>`;
-
-                const btn = $('.dd__btn', el);
-                const menu = $('.dd__menu', el);
-                const label = $('.dd__label', el);
-                const count = $('.dd__count', el);
-
-                const items = opts.map(([value, text]) => {
-                    const li = document.createElement('li');
-                    li.className = 'dd__opt';
-                    li.setAttribute('role', 'option');
-                    li.tabIndex = -1;
-                    li.dataset.value = value;
-                    li.textContent = text;
-                    menu.appendChild(li);
-                    return li;
-                });
-
-                function render() {
-                    const val = state[key];
-                    items.forEach(li => {
-                        const on = multi ? val.includes(li.dataset.value) : val === li.dataset.value;
-                        li.setAttribute('aria-selected', String(on));
-                    });
-
-                    let text = cfg.placeholder, active = false, n = 0;
-                    if (multi) {
-                        n = val.length;
-                        if (n === 1) { text = cfg.options.find(o => o[0] === val[0])[1]; active = true; }
-                        else if (n > 1) { text = `${n} selected`; active = true; }
-                    } else if (val !== '') {
-                        text = cfg.options.find(o => o[0] === val)[1];
-                        active = true;
-                    }
-                    label.textContent = text;
-                    btn.classList.toggle('has-value', active);
-                    count.hidden = !(multi && n > 1);
-                    count.textContent = String(n);
-                }
-
-                function open(focusOption) {
-                    closeAll(inst);
-                    menu.hidden = false;
-                    el.classList.add('is-open');
-                    btn.setAttribute('aria-expanded', 'true');
-                    if (focusOption) (items.find(i => i.getAttribute('aria-selected') === 'true') || items[0]).focus();
-                }
-
-                function close(refocus) {
-                    menu.hidden = true;
-                    el.classList.remove('is-open');
-                    btn.setAttribute('aria-expanded', 'false');
-                    if (refocus) btn.focus();
-                }
-
-                function choose(li) {
-                    const v = li.dataset.value;
-                    if (multi) {
-                        const set = new Set(state[key]);
-                        set.has(v) ? set.delete(v) : set.add(v);
-                        setValue(key, Array.from(set));
-                    } else {
-                        setValue(key, v);
-                        close(true);
-                    }
-                }
-
-                btn.addEventListener('click', () => (menu.hidden ? open(false) : close(false)));
-
-                btn.addEventListener('keydown', e => {
-                    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(true); }
-                });
-
-                menu.addEventListener('click', e => {
-                    const li = e.target.closest('.dd__opt');
-                    if (li) choose(li);
-                });
-
-                menu.addEventListener('keydown', e => {
-                    const i = items.indexOf(document.activeElement);
-                    switch (e.key) {
-                        case 'ArrowDown': e.preventDefault(); items[Math.min(i + 1, items.length - 1)].focus(); break;
-                        case 'ArrowUp': e.preventDefault(); items[Math.max(i - 1, 0)].focus(); break;
-                        case 'Home': e.preventDefault(); items[0].focus(); break;
-                        case 'End': e.preventDefault(); items[items.length - 1].focus(); break;
-                        case 'Enter':
-                        case ' ': e.preventDefault(); if (i > -1) choose(items[i]); break;
-                        case 'Escape': e.preventDefault(); close(true); break;
-                        case 'Tab': close(false); break;
-                    }
-                });
-
-                const inst = { el, render, close };
-                registry[key].push(inst);
-                allDropdowns.push(inst);
-                render();
-                return inst;
-            }
-
-            function setValue(key, val) {
-                state[key] = val;
-                registry[key].forEach(i => i.render());
-                apply();
-            }
-
-            document.addEventListener('click', e => {
-                if (!e.target.closest('.dd')) closeAll();
-            });
-
-            /* ---------- Filtering ---------- */
-            function matches(p) {
-                const s = state;
-                if (s.q) {
-                    const hay = `${p.unit} ${p.name} ${p.dev} ${p.area} ${p.type}`.toLowerCase();
-                    if (!hay.includes(s.q.toLowerCase().trim())) return false;
-                }
-                if (s.status.length && !s.status.includes(p.status)) return false;
-                if (s.type && p.type !== s.type) return false;
-                if (s.area && p.area !== s.area) return false;
-                if (s.dev && p.dev !== s.dev) return false;
-                if (s.beds !== '') {
-                    const b = Number(s.beds);
-                    if (b === 5 ? p.beds < 5 : p.beds !== b) return false;
-                }
-                if (s.minPrice && p.price < Number(s.minPrice)) return false;
-                if (s.maxPrice && p.price > Number(s.maxPrice)) return false;
-                if (s.minSize && p.size < Number(s.minSize)) return false;
-                if (s.maxSize && p.size > Number(s.maxSize)) return false;
-                if (s.yield && p.yield < Number(s.yield)) return false;
-                if (s.visa && p.price < GOLDEN_VISA_MIN) return false;
-                return true;
-            }
-
-            /* ---------- Cards ---------- */
-            function cardHTML(p, i) {
-                const media = p.img
-                    ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" draggable="false">`
-                    : `<div class="card__ph card__ph--${esc(p.theme)}" role="img" aria-label="${esc(p.name)} image placeholder"></div>`;
-                const beds = p.beds === 0 ? 'Studio' : p.beds;
-
-                return `
-        <article class="card" style="--i:${Math.min(i, 8)}" data-aos="fade-up">
-            <div class="card__media">
-                ${media}
-                <span class="card__tag">For Sale</span>
-            </div>
-            <div class="card__body">
-                <p class="card__price">AED ${fmt(p.price)}</p>
-                <h3 class="card__title"><a href="${esc(p.url)}"><span>${esc(p.unit)}</span><span>${esc(p.name)}</span></a></h3>
-                <p class="card__meta"><img src="assets/images/offplan/house-icons.svg"/><span>${esc(p.type)}</span><i class="card__sep" aria-hidden="true"></i><span>${esc(p.area)}</span></p>
-                <ul class="card__stats">
-                    <li><img src="assets/images/offplan/sqft-icon.svg"/><b>${fmt(p.size)} sq ft</b></li>
-                    <li><img src="assets/images/offplan/bedroom-icon.svg"/><span>${beds}</span></li>
-                    <li><img src="assets/images/offplan/shower-icons.svg"/><span>${p.baths}</span></li>
-                </ul>
-            </div>
-        </article>`;
-            }
-
-            /* ---------- Render ---------- */
-            const grid = document.getElementById('offplanGrid');
-            const empty = document.getElementById('offplanEmpty');
-            const statusEl = document.getElementById('offplanStatus');
-            const filterCount = document.getElementById('offplanFilterCount');
-            let lastKey = null;
-
-            function apply() {
-                const result = PROJECTS.filter(matches);
-
-                // only re-render when the visible set changes (keeps typing in search calm)
-                const key = result.map(p => p.name).join('|');
-                if (key !== lastKey) {
-                    lastKey = key;
-                    grid.innerHTML = result.map(cardHTML).join('');
-                }
-                empty.hidden = result.length > 0;
-                statusEl.textContent = `${result.length} project${result.length === 1 ? '' : 's'} found`;
-
-                const active = PANEL_KEYS.filter(k => (Array.isArray(state[k]) ? state[k].length : state[k] !== '')).length + (state.visa ? 1 : 0);
-                filterCount.textContent = String(active);
-                filterCount.hidden = active === 0;
-            }
-
-            /* ---------- Wire up ---------- */
-            root.querySelectorAll('[data-key]').forEach(createDropdown);
-
-            const input = document.getElementById('offplanQ');
-            const visa = document.getElementById('offplanVisa');
-            const panel = document.getElementById('offplanFilters');
-            const filterBtn = document.getElementById('offplanFilterBtn');
-
-            input.addEventListener('input', () => { state.q = input.value; apply(); });
-            document.getElementById('offplanForm').addEventListener('submit', e => e.preventDefault());
-
-            visa.addEventListener('change', () => { state.visa = visa.checked; apply(); });
-
-            filterBtn.addEventListener('click', () => {
-                const willOpen = panel.hidden;
-                panel.hidden = !willOpen;
-                filterBtn.setAttribute('aria-expanded', String(willOpen));
-                if (!willOpen) closeAll();
-            });
-
-            function clearAll() {
-                Object.assign(state, initialState());
-                input.value = '';
-                visa.checked = false;
-                allDropdowns.forEach(d => { d.render(); d.close(false); });
-                apply();
-            }
-            document.getElementById('offplanClear').addEventListener('click', clearAll);
-            document.getElementById('offplanReset').addEventListener('click', clearAll);
-
-            apply();
-        })();
-    </script>
     <script>
         /* ------------------------------------------------------------------------
       10. AOS (Animate On Scroll) — Smooth Luxury Preset

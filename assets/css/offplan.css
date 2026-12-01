@@ -135,7 +135,7 @@
 .offplan__title {
     margin: 0;
     font-family: var(--font-secondary);
-    font-size: clamp(2.7rem, 4.75vw, 5.9rem);
+    font-size: clamp(2.5rem, 4.75vw, 5.9rem);
     font-weight: var(--fw-regular);
     line-height: 1.15;
     letter-spacing: -1.92px;
@@ -150,6 +150,19 @@
     font-weight: var(--fw-medium);
     line-height: 1.7;
     color: #222222;
+}
+
+.offplan__loader {
+    margin-top: 2.5rem;
+    text-align: center;
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    font-weight: var(--fw-medium);
+    color: var(--color-secondary);
+}
+
+.offplan__sentinel {
+    height: 1px;
 }
 
 /* ---------- Finder ---------- */
@@ -180,14 +193,14 @@
     color: var(--color-dark);
 }
 
-/* ---------- Search pill ---------- */
+/* ---------- 2-Column Search Pill ---------- */
 .offplan__search {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     width: min(100%, 1440px);
     margin: clamp(2.5rem, 1rem + 3vw, 3rem) auto 0;
-    padding-right: 0.6rem;
+    padding-right: 0;
     text-align: left;
     background-color: var(--color-white);
     border-radius: 68px;
@@ -196,6 +209,7 @@
 
 .offplan__search-field {
     display: block;
+    margin: 0;
 }
 
 .offplan__input {
@@ -219,7 +233,14 @@
 }
 
 .offplan__input:focus-visible {
-    box-shadow: inset 0 0 0 2px var(--color-primary);
+    /* box-shadow: inset 0 0 0 2px var(--color-primary); */
+}
+
+.offplan__toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
 }
 
 .offplan__divider {
@@ -228,50 +249,39 @@
     background-color: var(--color-primary);
 }
 
-.offplan__filter-btn {
+/* ---------- Toolbar Above Grid (Left Count + Right Price Sort) ---------- */
+.offplan__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(2.8rem, 1.5rem + 4vw, 4.5rem);
+}
+
+.offplan__count {
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: clamp(0.875rem, 1.2vw, 0.95rem);
+    font-weight: var(--fw-medium);
+    color: var(--color-dark);
+}
+
+.offplan__sort {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    height: 3.5rem;
-    padding: 0 1.3rem;
-    border: 0;
-    border-radius: 999px;
-    background-color: var(--color-secondary);
-    color: var(--color-white);
+    gap: 0.85rem;
+}
+
+.offplan__sort-label {
     font-family: var(--font-primary);
-    font-size: 0.85rem;
-    font-weight: var(--fw-medium);
-    line-height: 1;
-    letter-spacing: 0.02em;
-    cursor: pointer;
-    transition: background-color var(--transition-base), color var(--transition-base), transform 0.3s var(--ease);
+    font-size: 0.9rem;
+    font-weight: var(--fw-regular);
+    color: var(--color-secondary);
+    white-space: nowrap;
 }
 
-.offplan__filter-btn:hover {
-    background-color: var(--color-primary);
-    color: var(--color-dark);
-}
-
-.offplan__filter-btn:active {
-    transform: scale(0.97);
-}
-
-.offplan__filter-btn:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 3px;
-}
-
-.offplan__filter-count {
-    display: inline-grid;
-    place-items: center;
-    min-width: 1.3rem;
-    height: 1.3rem;
-    padding: 0 0.3rem;
-    border-radius: 999px;
-    background-color: var(--color-primary);
-    color: var(--color-dark);
-    font-size: 0.7rem;
-    font-weight: var(--fw-semibold);
+.offplan__sort-dd {
+    min-width: 225px;
 }
 
 /* ---------- Dropdown component ---------- */
@@ -284,7 +294,8 @@
 .dd__btn {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: space-between;
+    gap: 0.75rem;
     width: 100%;
     margin: 0;
     font: inherit;
@@ -300,19 +311,6 @@
     white-space: nowrap;
 }
 
-.dd__count {
-    display: inline-grid;
-    place-items: center;
-    min-width: 1.25rem;
-    height: 1.25rem;
-    padding: 0 0.3rem;
-    border-radius: 999px;
-    background-color: var(--color-primary);
-    color: var(--color-dark);
-    font-size: 0.7rem;
-    font-weight: var(--fw-semibold);
-}
-
 .dd__chev {
     transition: transform 0.3s var(--ease);
 }
@@ -323,7 +321,7 @@
 
 .dd__menu {
     position: absolute;
-    top: calc(100% + 0.4rem);
+    top: calc(100% + 0.45rem);
     left: 0;
     z-index: 40;
     width: 100%;
@@ -332,7 +330,7 @@
     padding: 0.35rem;
     overflow-y: auto;
     list-style: none;
-    border-radius: 0.75rem;
+    border-radius: 12px;
     outline: 0;
 }
 
@@ -352,8 +350,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.55rem 0.7rem;
-    border-radius: 0.5rem;
+    padding: 0.6rem 0.5rem;
+    border-radius: 8px;
     font-family: var(--font-primary);
     font-size: 0.875rem;
     line-height: 1.3;
@@ -369,9 +367,10 @@
 
 /* light variant: inside the search pill */
 .dd--light .dd__btn {
-    height: 4rem;
+    height: 5rem;
     padding: 0 clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
     border: 0;
+    border-radius: 0 999px 999px 0;
     background-color: transparent;
     font-family: var(--font-primary);
     font-size: 0.95rem;
@@ -386,7 +385,6 @@
 .dd--light .dd__btn:focus-visible {
     outline: 0;
     box-shadow: inset 0 0 0 2px var(--color-primary);
-    border-radius: 0.75rem;
 }
 
 .dd--light .dd__chev {
@@ -406,117 +404,41 @@
     background-color: #f4efe6;
 }
 
-/* dark variant: inside the filter panel */
-.offplan__filters .dd__btn {
-    height: 2.75rem;
-    padding: 0 0.9rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 0.65rem;
-    background-color: rgba(0, 0, 0, 0.5);
+/* dark variant: right-side price sort dropdown */
+.dd--dark .dd__btn {
+    height: 44px;
+    padding: 0 1.15rem;
+    border: none;
+    width: 150px;
+    border-radius: 10px;
+    background-color: var(--color-dark);
     font-family: var(--font-primary);
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     font-weight: var(--fw-regular);
     color: var(--color-white);
-    transition: border-color var(--transition-base), background-color var(--transition-base), color var(--transition-base);
+    transition: border-color var(--transition-base), background-color var(--transition-base);
 }
 
-.offplan__filters .dd__btn:hover {
-    border-color: var(--color-primary);
-    background-color: rgba(0, 0, 0, 0.7);
-}
-
-.offplan__filters .dd__btn:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-}
-
-.offplan__filters .dd__btn.has-value {
-    color: var(--color-white);
-}
-
-.offplan__filters .dd__chev {
-    color: rgba(255, 255, 255, 0.7);
-}
-
-.offplan__filters .dd__menu {
+.dd--dark .dd__btn:hover,
+.dd--dark .dd__btn:focus-visible {
     background-color: var(--color-dark);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
-    color: var(--color-white);
-}
-
-.offplan__filters .dd__opt:hover,
-.offplan__filters .dd__opt:focus {
-    background-color: rgba(193, 164, 112, 0.2);
-}
-
-/* ---------- Filter panel ---------- */
-.offplan__filters {
-    margin: 1rem auto 0;
-    padding: 1rem;
-    text-align: left;
-    background-color: var(--color-secondary);
-    border-radius: 20px;
-    box-shadow: 0px 4px 21.7px rgba(0, 0, 0, 0.15);
-}
-
-.offplan__filters:not([hidden]) {
-    animation: panelIn 0.5s var(--ease);
-}
-
-@keyframes panelIn {
-    from {
-        opacity: 0;
-        transform: translateY(-0.75rem);
-    }
-}
-
-.offplan__filters-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
-    gap: 0.75rem;
-}
-
-.offplan__filters-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 1rem;
-}
-
-.offplan__check {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-family: var(--font-primary);
-    font-size: 0.875rem;
-    color: var(--color-white);
-    cursor: pointer;
-}
-
-.offplan__check input {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 1.15rem;
-    height: 1.15rem;
-    margin: 0;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 0.28rem;
-    background: var(--color-white) center / 0.8rem no-repeat;
-    cursor: pointer;
-    transition: background-color var(--transition-base), border-color var(--transition-base);
-}
-
-.offplan__check input:checked {
     border-color: var(--color-primary);
-    background-color: var(--color-primary);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23162933' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+    outline: 0;
 }
 
-.offplan__check input:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
+.dd--dark .dd__chev {
+    color: var(--color-white);
+}
+
+.dd--dark .dd__menu {
+    background-color: var(--color-dark);
+    border: none;
+    color: var(--color-white);
+}
+
+.dd--dark .dd__opt:hover,
+.dd--dark .dd__opt:focus {
+    background-color: rgba(193, 164, 112, 0.18);
 }
 
 .offplan__clear {
@@ -552,7 +474,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(1rem, 0.5rem + 1.6vw, 2rem);
-    margin-top: clamp(2.8rem, 1.5rem + 4vw, 4.5rem);
+    margin-top: 1.75rem;
 }
 
 .card {
@@ -707,7 +629,7 @@
 .card__stats li {
     display: inline-flex;
     align-items: stretch;
-    gap: 0.4rem;
+    gap: 0.5rem;
     font-size: clamp(0.85rem, 2vw, 0.875rem);
 }
 
@@ -751,11 +673,12 @@
 @media (max-width: 767.98px) {
     .offplan__search {
         grid-template-columns: minmax(0, 1fr);
-        padding: 0.4rem 0.4rem 0.75rem;
+        padding: 0.4rem;
         border-radius: 1.75rem;
     }
 
-    .offplan__input {
+    .offplan__input,
+    .dd--light .dd__btn {
         height: 3.5rem;
         border-radius: 1.4rem;
     }
@@ -766,19 +689,31 @@
         margin-inline: auto;
     }
 
-    .dd--light .dd__btn {
-        height: 3.4rem;
-    }
-
     .dd--light .dd__menu {
         width: 100%;
     }
 
-    .offplan__filter-btn {
-        justify-content: center;
-        width: calc(100% - 0.8rem);
-        margin: 0.4rem auto 0;
-        height: 3rem;
+    .offplan__toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .offplan__sort {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .offplan__sort-dd {
+        flex: 1;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .offplan__toolbar-actions { 
+        flex-direction: row;
+        align-items: stretch;
+        gap: 0.75rem;
+        flex-wrap: nowrap;
     }
 }
 
@@ -792,17 +727,22 @@
     .offplan__grid {
         grid-template-columns: minmax(0, 1fr);
     }
+}
 
-    .offplan__filters-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 380px) {
+    .dd--dark .dd__btn {
+        width: 100%;
+    }
+
+    .offplan__toolbar-actions {
+        width: 100%;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 0.75rem;
+        flex-wrap: wrap;
     }
 }
 
-@media (max-width: 399.98px) {
-    .offplan__filters-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
 
 /* ==========================================================================
    OFF-PLAN PROJECTS CATALOGUE & STATIC TILES (.offplan)
@@ -860,7 +800,7 @@
     font-family: var(--font-primary);
     font-size: clamp(0.75rem, 1.5vw, 0.875rem);
     font-weight: var(--fw-bold);
-    letter-spacing: 0.3em; 
+    letter-spacing: 0.3em;
     text-transform: uppercase;
     color: var(--color-primary);
     text-decoration: underline;
