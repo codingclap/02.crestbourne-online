@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SITE HEADER — LIGHT BACKGROUND VARIANT (.site-header--light)
+   SITE HEADER — LIGHT BACKGROUND VARIANT  
    For pages without a dark hero image (e.g., SELL Projects)
    ========================================================================== */
 
@@ -77,12 +77,12 @@
 }
 
 /* ==========================================================================
-   SELL PROJECTS CATALOGUE & STATIC TILES (.offplan)
+   SELL PROJECTS CATALOGUE & STATIC TILES  
    ========================================================================== */
 
 
 /* ==========================================================================
-   SELL PROJECTS CATALOGUE & STATIC TILES (.offplan)
+   SELL PROJECTS CATALOGUE & STATIC TILES 
    ========================================================================== */
 .sell {
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -101,11 +101,13 @@
     letter-spacing: -1.92px;
     color: var(--color-secondary);
 }
+
 .sell__inner {
     max-width: var(--container-width);
     margin-inline: auto;
-    padding-inline: clamp(1rem, 2vw, 4rem);
+    padding-inline: clamp(1rem, 4vw, 5rem);
 }
+
 .sell__intro {
     max-width: 70rem;
     margin: clamp(1rem, 0.7rem + 1vw, 1.6rem) auto 0;
@@ -115,6 +117,7 @@
     line-height: 1.7;
     color: #222222;
 }
+
 @media (max-width: 575.98px) {
 
     .sell__title {
@@ -125,6 +128,203 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* ==========================================================================
+   SELL PROJECTS CATALOGUE & STATIC TILES  
+   ========================================================================== */
+
+
+/* ==========================================================================
+   BUYER SERVICES Grid & Responsive Design
+   ========================================================================== */
+
+.buyer-services {
+    background-color: #FAF8F5;
+    /* Matches the warm off-white / light ivory backdrop */
+    padding: 0px 0 60px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.buyer-services__container {
+    max-width: var(--container-width); 
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 5rem);
+}
+
+/* 4-column responsive grid */
+.buyer-services__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+    gap: 20px;
+}
+
+/* Elevated, Elegant Card Design */
+.service-card {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-white, #FFFFFF);
+    border: 1.2px solid var(--color-primary, #C1A470);
+    border-radius: 30px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 500px;
+    height: auto;
+    aspect-ratio: auto;
+    transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.45s ease,
+        background-color 0.45s ease;
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(193, 164, 112, 0.14) 0%, transparent 72%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle centered gold accent bar at bottom on hover */
+.service-card::after {
+    content: "";
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    width: 44px;
+    height: 2px;
+    border-radius: 999px;
+    background-color: var(--color-primary, #C1A470);
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.35);
+    pointer-events: none;
+    transition:
+        opacity 0.45s ease,
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Optional soft hover lift to maintain luxury standard */
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(193, 164, 112, 0.1);
+    /* Subtle golden-toned shadow */
+}
+
+.service-card__inner {
+    position: relative;
+    z-index: 1;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Typography matching standard */
+.service-card__title {
+    font-family: var(--font-secondary, "Playfair Display", Georgia, serif);
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+    font-weight: 400;
+    line-height: 1.24;
+    color: var(--color-primary, #C1A470);
+    margin-bottom: 24px;
+    text-transform: none;
+    transition:
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.4s ease;
+}
+
+.service-card__desc {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-size: clamp(0.875rem, 1.35vw, 0.975rem);
+    ;
+    font-weight: 400;
+    line-height: 1.66;
+    color: #2D2A26;
+    /* Dark charcoal standard */
+    margin: 0;
+    max-width: 290px;
+    /* Kept concise for visual neatness */
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .service-card:hover {
+        transform: translateY(-7px);
+        background-color: #FFFEFC;
+        border-color: #B39258;
+        box-shadow:
+            0 18px 40px rgba(32, 52, 64, 0.08),
+            0 6px 18px rgba(193, 164, 112, 0.16);
+    }
+
+    .service-card:hover::before {
+        opacity: 1;
+    }
+
+    .service-card:hover::after {
+        opacity: 1;
+        transform: translateX(-50%) scaleX(1);
+    }
+
+    .service-card:hover .service-card__title {
+        transform: translateY(-2px);
+        color: #AE8E55;
+    }
+}
+
+/* Large Tablet/Laptop Upwards — 4 Columns */
+@media (min-width: 992px) {
+    .buyer-services {
+        padding: 0px 0 100px;
+        /* Larger standard padding for desktop */
+    }
+
+    .buyer-services__grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        /* Lux space */
+    }
+}
+
+/* Desktop screen sizing adjust to ensure perfect aspect ratios */
+@media (min-width: 1200px) {
+    .service-card {
+        aspect-ratio: 0.98 / 1;
+        /* Near square proportion */
+    }
+
+    .buyer-services__grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+}
+
+/* Extra small mobile adjustments */
+@media (max-width:991px) {
+    .buyer-services__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .buyer-services__grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+}
+
+/* ==========================================================================
+   BUYER SERVICES Grid & Responsive Design
+   ========================================================================== */
+
+
 
 /* ==========================================================================
    PROMPT CONSULTATION / LEAD CAPTURE SECTION
@@ -138,6 +338,8 @@
 
 .consultation-section__container {
     max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 5rem);
 }
 
 /* Centered Header */
