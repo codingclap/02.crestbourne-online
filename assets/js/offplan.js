@@ -4,7 +4,9 @@
     const root = document.getElementById('offplan');
     if (!root) return;
 
-    const BATCH_SIZE = 3;
+    const INITIAL_BATCH_SIZE = 3; // 3 tiles loaded by default initially
+    const BATCH_SIZE = 3;         // 3 tiles loaded per subsequent scroll batch
+    const LOAD_DELAY_MS = 800;    // Visible waiting delay (ms) before next batch mounts
 
     const PROJECTS = [
         { id: 1, tag: 'For Sale', unit: 'Sensational Large Mansion', name: 'Overlooking the City', price: 49285000, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Emaar', beds: 4, baths: 3, size: 8335, theme: 'sand', img: 'assets/images/offplan/sensational-large-mansion-overlooking-the-city-2.webp', url: '#' },
@@ -18,8 +20,7 @@
         { id: 9, tag: 'For Sale', unit: 'DAMAC', name: 'Riverside Views', price: 1365000, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Damac', beds: 4, baths: 3, size: 8335, theme: 'dusk', img: 'assets/images/offplan/DAMAC-riverside-views.webp', url: '#' },
         { id: 10, tag: 'For Sale', unit: 'Apartment in', name: 'Eltera Views', price: 2265828.00, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Eltera', beds: 4, baths: 3, size: 8335, theme: 'interior', img: 'assets/images/offplan/apartment-in-eltera-views.webp', url: '#' },
         { id: 11, tag: 'For Sale', unit: 'Studio', name: 'Binghatti Flare', price: 856000, type: 'Apartments', area: 'Business Bay', dev: 'Binghatti', beds: 4, baths: 3, size: 8335, theme: 'night', img: 'assets/images/offplan/studio-binghatti-flare.webp', url: '#' },
-        { id: 12, tag: 'For Sale', unit: '1 BR', name: 'Binghatti Skyfall', price: 1300000, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Binghatti', beds: 4, baths: 3, size: 8335, theme: 'haze', img: 'assets/images/offplan/1br-binghatti-skyfall.webp', url: '#' },
-
+        { id: 12, tag: 'For Sale', unit: '1 BR', name: 'Binghatti Skyfall', price: 1300000, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Binghatti', beds: 4, baths: 3, size: 8335, theme: 'haze', img: 'assets/images/offplan/1br-binghatti-skyfall.webp', url: '#' }
     ];
 
     const FIELDS = {
@@ -42,7 +43,7 @@
             ]
         },
         sort: {
-            placeholder: 'Price: low to high',
+            placeholder: 'Newest first',
             options: [
                 ['newest', 'Newest first'],
                 ['oldest', 'Oldest first'],
@@ -63,6 +64,7 @@
     let currentList = [];
     let renderedCount = 0;
     let isLoadingMore = false;
+    let loadTimer = null;
 
     const $ = (s, r = document) => r.querySelector(s);
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -80,23 +82,23 @@
         const key = el.dataset.key;
         const cfg = FIELDS[key];
         const variant = el.dataset.variant || 'light';
-        const uid = `dd-${key}-${(registry[key] = registry[key] || []).length}`;
+        const uid = `dropdown-${key}-${(registry[key] = registry[key] || []).length}`;
 
-        el.classList.add('dd', `dd--${variant}`);
+        el.classList.add('dropdown', `dropdown--${variant}`);
         el.innerHTML = `
-            <button type="button" class="dd__btn" id="${uid}-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="${uid}-menu">
-                <span class="dd__label"></span>
-                <svg class="ico dd__chev" aria-hidden="true"><use href="#i-chev"/></svg>
+            <button type="button" class="dropdown__btn" id="${uid}-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="${uid}-menu">
+                <span class="dropdown__label"></span>
+                <svg class="ico dropdown__chev" aria-hidden="true"><use href="#i-chev"/></svg>
             </button>
-            <ul class="dd__menu" id="${uid}-menu" role="listbox" tabindex="-1" aria-labelledby="${uid}-btn" hidden></ul>`;
+            <ul class="dropdown__menu" id="${uid}-menu" role="listbox" tabindex="-1" aria-labelledby="${uid}-btn" hidden></ul>`;
 
-        const btn = $('.dd__btn', el);
-        const menu = $('.dd__menu', el);
-        const label = $('.dd__label', el);
+        const btn = $('.dropdown__btn', el);
+        const menu = $('.dropdown__menu', el);
+        const label = $('.dropdown__label', el);
 
         const items = cfg.options.map(([value, text]) => {
             const li = document.createElement('li');
-            li.className = 'dd__opt';
+            li.className = 'dropdown__opt';
             li.setAttribute('role', 'option');
             li.tabIndex = -1;
             li.dataset.value = value;
@@ -141,7 +143,7 @@
             if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(true); }
         });
         menu.addEventListener('click', e => {
-            const li = e.target.closest('.dd__opt');
+            const li = e.target.closest('.dropdown__opt');
             if (li) choose(li);
         });
         menu.addEventListener('keydown', e => {
@@ -166,7 +168,7 @@
     }
 
     document.addEventListener('click', e => {
-        if (!e.target.closest('.dd')) closeAll();
+        if (!e.target.closest('.dropdown')) closeAll();
     });
 
     /* ---------- Filtering & Sorting ---------- */
@@ -197,7 +199,7 @@
         const badge = p.tag || 'For Sale';
 
         return `
-        <article class="card" style="--i:${i}" data-aos="fade-up" data-aos-delay="${i * 50}"  >
+        <article class="card" style="--i:${i}" data-aos="fade-up" data-aos-delay="${i * 100}">
             <div class="card__media">
                 ${media}
                 <span class="card__tag">${esc(badge)}</span>
@@ -215,11 +217,12 @@
         </article>`;
     }
 
-    /* ---------- Infinite Scroll Batch Renderer (6 items per batch) ---------- */
+    /* ---------- Infinite Scroll Batch Renderer ---------- */
     const grid = document.getElementById('offplanGrid');
     const empty = document.getElementById('offplanEmpty');
     const countEl = document.getElementById('offplanCount');
     const loaderEl = document.getElementById('offplanLoader');
+    const endEl = document.getElementById('offplanEnd');
     const sentinel = document.getElementById('offplanSentinel');
 
     function updateCounter() {
@@ -227,12 +230,22 @@
         countEl.textContent = `Showing ${renderedCount} of ${currentList.length} project${currentList.length === 1 ? '' : 's'}`;
     }
 
-    function appendNextBatch() {
-        if (isLoadingMore || renderedCount >= currentList.length) return;
-        isLoadingMore = true;
-        if (loaderEl) loaderEl.hidden = false;
+    function isNextRowHalfVisible() {
+        const lastCard = grid.lastElementChild;
+        if (!lastCard) return false;
+        const rect = lastCard.getBoundingClientRect();
+        const halfTileHeight = (rect.height || 380) * 0.5;
+        return rect.bottom <= window.innerHeight - halfTileHeight;
+    }
 
-        const nextSlice = currentList.slice(renderedCount, renderedCount + BATCH_SIZE);
+    function isSentinelNearOrAboveFold() {
+        if (!sentinel) return isNextRowHalfVisible();
+        const rect = sentinel.getBoundingClientRect();
+        return rect.top <= window.innerHeight + 250;
+    }
+
+    function renderBatch(batchSize) {
+        const nextSlice = currentList.slice(renderedCount, renderedCount + batchSize);
         const html = nextSlice.map((p, idx) => cardHTML(p, idx)).join('');
 
         grid.insertAdjacentHTML('beforeend', html);
@@ -242,32 +255,67 @@
         if (window.AOS) window.AOS.refreshHard();
         if (loaderEl) loaderEl.hidden = true;
         isLoadingMore = false;
+
+        if (renderedCount >= currentList.length) {
+            if (endEl) endEl.hidden = false;
+        } else if (isSentinelNearOrAboveFold()) {
+            appendNextBatch(true, BATCH_SIZE);
+        }
+    }
+
+    function appendNextBatch(withWait = true, batchSize = BATCH_SIZE) {
+        if (isLoadingMore || renderedCount >= currentList.length) return;
+        isLoadingMore = true;
+        if (endEl) endEl.hidden = true;
+
+        if (withWait) {
+            if (loaderEl) loaderEl.hidden = false;
+            clearTimeout(loadTimer);
+            loadTimer = setTimeout(() => renderBatch(batchSize), LOAD_DELAY_MS);
+        } else {
+            renderBatch(batchSize);
+        }
     }
 
     function apply() {
+        clearTimeout(loadTimer);
+        isLoadingMore = false;
         currentList = sortProjects(PROJECTS.filter(matches));
         renderedCount = 0;
         grid.innerHTML = '';
 
+        if (loaderEl) loaderEl.hidden = true;
+        if (endEl) endEl.hidden = true;
         empty.hidden = currentList.length > 0;
+
         if (currentList.length === 0) {
             updateCounter();
             return;
         }
 
-        appendNextBatch();
+        // Load first 3 tiles immediately by default; subsequent batches wait LOAD_DELAY_MS
+        appendNextBatch(false, INITIAL_BATCH_SIZE);
     }
 
-    /* ---------- IntersectionObserver for Infinite Scroll ---------- */
+    /* ---------- Scroll & Resize Listeners ---------- */
+    function checkInfiniteScroll() {
+        if (!isLoadingMore && renderedCount < currentList.length && isSentinelNearOrAboveFold()) {
+            appendNextBatch(true, BATCH_SIZE);
+        }
+    }
+
     if (sentinel && 'IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(entries => {
-            if (entries[0].isIntersecting && renderedCount < currentList.length) {
-                appendNextBatch();
+        const sentinelObserver = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) {
+                checkInfiniteScroll();
             }
-        }, { rootMargin: '300px' });
+        }, { rootMargin: '250px 0px 250px 0px' });
 
-        observer.observe(sentinel);
+        sentinelObserver.observe(sentinel);
     }
+
+    window.addEventListener('scroll', checkInfiniteScroll, { passive: true });
+    window.addEventListener('resize', checkInfiniteScroll, { passive: true });
 
     /* ---------- Wire Up ---------- */
     root.querySelectorAll('[data-key]').forEach(createDropdown);
@@ -287,5 +335,6 @@
         apply();
     });
 
+    // Load the first 3 tiles by default on page load
     apply();
 })();
