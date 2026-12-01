@@ -806,7 +806,7 @@
     font-size: clamp(2.5rem, 4.2vw, 4.15rem);
     font-weight: var(--fw-regular);
     line-height: 1.12;
-    letter-spacing: -3px;
+    letter-spacing: -3.6px;
     color: var(--color-secondary);
 }
 
@@ -947,7 +947,7 @@
     }
 
     .value-section__title {
-        letter-spacing: -0.8px;
+        letter-spacing: -3.6px;
     }
 
     .value-row {
