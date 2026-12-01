@@ -539,11 +539,11 @@
     top: 0.9rem;
     left: 0.9rem;
     z-index: 1;
-    padding: 0.32rem 1.95rem;
+    padding: 0.32rem 1.1rem;
     border-radius: 999px;
     background-color: #F8F7F4;
     font-family: var(--font-primary);
-    font-size: clamp(0.85rem, 2vw, 0.875rem);
+    font-size: 14px;
     font-weight: var(--fw-medium);
     text-transform: uppercase;
     color: var(--color-primary);
