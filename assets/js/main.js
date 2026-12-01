@@ -201,3 +201,10 @@ document.addEventListener('DOMContentLoaded', () => {
     el.addEventListener('click', closeVideoModal);
   });
 });
+
+
+
+
+
+
+
