@@ -182,7 +182,7 @@
 /* ---------- Finder ---------- */
 .buyrent__finder {
     position: relative;
-    z-index: 10;
+    z-index: 40;
     margin-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
     text-align: center;
 }
@@ -254,7 +254,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.5rem; 
 }
 
 .buyrent__divider {
@@ -270,6 +270,8 @@
     justify-content: space-between;
     gap: 1rem;
     margin-top: clamp(2.8rem, 1.5rem + 4vw, 4.5rem);
+    position: relative;
+    z-index: +30;
 }
 
 .buyrent__count {

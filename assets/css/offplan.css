@@ -160,6 +160,7 @@
     font-weight: var(--fw-medium);
     color: var(--color-secondary);
 }
+
 .offplan__loader,
 .offplan__end {
     margin: 2.5rem 0 0;
@@ -171,10 +172,11 @@
 }
 
 .offplan__end {
-     font-family: var(--font-primary);
+    font-family: var(--font-primary);
     color: rgba(30, 49, 59, 0.60);
     letter-spacing: 0.02em;
 }
+
 .offplan__sentinel {
     height: 1px;
 }
@@ -182,7 +184,7 @@
 /* ---------- Finder ---------- */
 .offplan__finder {
     position: relative;
-    z-index: 10;
+    z-index: 40;
     margin-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
     text-align: center;
 }
@@ -270,6 +272,8 @@
     justify-content: space-between;
     gap: 1rem;
     margin-top: clamp(2.8rem, 1.5rem + 4vw, 4.5rem);
+    position: relative;
+    z-index: +30;
 }
 
 .offplan__count {
@@ -454,6 +458,7 @@
 .dropdown--dark .dropdown__opt:focus {
     background-color: rgba(193, 164, 112, 0.18);
 }
+
 /* ---------- Dropdown component ---------- */
 
 .offplan__clear {
@@ -724,7 +729,7 @@
 }
 
 @media (max-width: 767.98px) {
-    .offplan__toolbar-actions { 
+    .offplan__toolbar-actions {
         flex-direction: row;
         align-items: stretch;
         gap: 0.75rem;
