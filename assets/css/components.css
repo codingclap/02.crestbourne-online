@@ -20,6 +20,7 @@
 [data-aos="zoom-in"] {
   transform: scale(0.95);
 }
+
 .site-header {
   position: fixed;
   top: 0;
@@ -42,6 +43,8 @@
 
 .site-header__container {
   max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 .site-navigation {
@@ -258,7 +261,7 @@
 
 .site-navigation__toggle[aria-expanded="true"] .site-navigation__toggle-line:nth-child(1) {
   transform: translateY(6.5px) rotate(45deg);
-      background: #fff;
+  background: #fff;
 }
 
 .site-navigation__toggle[aria-expanded="true"] .site-navigation__toggle-line:nth-child(2) {
@@ -267,7 +270,7 @@
 
 .site-navigation__toggle[aria-expanded="true"] .site-navigation__toggle-line:nth-child(3) {
   transform: translateY(-6.5px) rotate(-45deg);
-      background: #fff;
+  background: #fff;
 }
 
 .site-navigation__mobile-cta {
@@ -376,7 +379,7 @@
     margin-bottom: 0.75rem;
   }
 
-  .site-navigation__dropdown-link { 
+  .site-navigation__dropdown-link {
     padding: 0.5rem 1.15rem;
     font-size: 12px;
   }
@@ -418,12 +421,14 @@
    ========================================================================== */
 
 .value-strip {
-  background-color: var(--color-white); 
+  background-color: var(--color-white);
   padding: 1.1rem 0;
 }
 
 .value-strip__container {
   max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 .value-strip__list {
@@ -445,7 +450,7 @@
   display: inline-block;
   font-family: var(--font-primary);
   font-size: clamp(0.75rem, 2vw, 0.875rem);
-  font-weight: var(--fw-medium); 
+  font-weight: var(--fw-medium);
   text-transform: uppercase;
   color: var(--color-primary);
   line-height: 1.5;
@@ -458,11 +463,11 @@
   }
 
   .value-strip__list {
-    gap: 1.25rem;
+    gap: 0.5rem;
   }
 
   .value-strip__label {
-    font-size: 0.75rem; 
+    font-size: 0.75rem;
   }
 }
 
@@ -473,7 +478,7 @@
 
   .value-strip__list {
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.1rem;
   }
 
   .value-strip__item {
@@ -527,6 +532,8 @@
   z-index: 2;
   width: 100%;
   max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 /* Frosted Dark Charcoal Glass Card */
@@ -583,20 +590,21 @@
 .site-footer__nav {
   padding-top: 0.65rem;
 }
- 
+
 .site-footer__nav-title {
   position: relative;
   margin: 0 0 1.45rem;
   padding-bottom: 0.85rem;
   font-family: var(--font-primary);
-  font-size:clamp(0.85rem, 1.5vw, 0.875rem);
+  font-size: clamp(0.85rem, 1.5vw, 0.875rem);
   font-weight: var(--fw-semibold);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.5);
   /* border-bottom: 0.5px solid rgba(255, 255, 255, 0.8);; */
 }
-.site-footer__nav-title::before{
+
+.site-footer__nav-title::before {
   content: "";
   position: absolute;
   width: 150px;
@@ -604,6 +612,7 @@
   bottom: 0;
   background-color: rgba(255, 255, 255, 0.6);
 }
+
 .site-footer__nav-list {
   list-style: none;
   margin: 0;
@@ -705,9 +714,11 @@
   border-color: var(--color-primary);
   color: var(--color-dark);
 }
-.site-footer__btn--outline:hover svg path{
- fill: var(--color-dark);
+
+.site-footer__btn--outline:hover svg path {
+  fill: var(--color-dark);
 }
+
 /* Bottom Email & Phone Row */
 .site-footer__contacts {
   display: flex;

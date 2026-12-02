@@ -43,6 +43,8 @@
   z-index: 2;
   width: 100%;
   max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 .page-hero__content {
@@ -92,6 +94,8 @@
 
 .guidance-section__container {
   max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 .guidance-section__grid {
@@ -352,6 +356,8 @@
   z-index: 2;
   width: 100%;
   max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 /* Top Split Row: Left Label ("What We Do") + Right Editorial Content */
@@ -500,7 +506,9 @@
 }
 
 .workflow-section__container {
-  max-width: var(--container-width, 1320px);
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 .workflow-section__grid {
@@ -537,7 +545,7 @@
 /* Sits directly below heading in flow, pulled flush to left edge with 0 padding */
 .workflow-section__media {
   position: relative;
-  left: -8px;
+  left: -32px;
   max-width: 620px;
 }
 
@@ -637,7 +645,7 @@
   }
 
   .workflow-section__media {
-    margin-left: calc(-1 * var(--bs-gutter-x, 0.75rem));
+    margin-left: calc(0 * var(--bs-gutter-x, 0.75rem));
   }
 
   .workflow-card__badge {

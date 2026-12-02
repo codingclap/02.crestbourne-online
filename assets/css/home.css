@@ -50,6 +50,8 @@
     position: relative;
     z-index: 2;
     max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 .hero-section__content {
@@ -465,6 +467,8 @@
 
 .offplan-section__container {
     max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 /* Centered Section Header */
@@ -772,6 +776,8 @@
     position: relative;
     z-index: 2;
     max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 /* Frosted Deep Navy Card */
@@ -1141,6 +1147,8 @@
     position: relative;
     z-index: 2;
     max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 /* Centered Section Header */
@@ -1334,6 +1342,8 @@
 
 .testimonials-section__container {
     max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 /* Left Column: Rating Summary + Vertical Gold Divider */
@@ -1573,6 +1583,8 @@
 
 .consultation-section__container {
     max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 /* Centered Header */
@@ -1768,6 +1780,8 @@
 
 .cta-banner__container {
     max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 .cta-banner__inner {

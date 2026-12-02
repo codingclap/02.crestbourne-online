@@ -96,7 +96,7 @@
 .buyrent__inner {
     max-width: var(--container-width);
     margin-inline: auto;
-    padding-inline: clamp(1rem, 2vw, 4rem);
+    padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 .sr-only {
@@ -160,6 +160,7 @@
     font-weight: var(--fw-medium);
     color: var(--color-secondary);
 }
+
 .buyrent__loader,
 .buyrent__end {
     margin: 2.5rem 0 0;
@@ -171,10 +172,11 @@
 }
 
 .buyrent__end {
-     font-family: var(--font-primary);
+    font-family: var(--font-primary);
     color: rgba(30, 49, 59, 0.60);
     letter-spacing: 0.02em;
 }
+
 .buyrent__sentinel {
     height: 1px;
 }
@@ -254,7 +256,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1.5rem; 
+    gap: 1.5rem;
 }
 
 .buyrent__divider {
@@ -456,6 +458,7 @@
 .dropdown--dark .dropdown__opt:focus {
     background-color: rgba(193, 164, 112, 0.18);
 }
+
 /* ---------- Dropdown component ---------- */
 
 .buyrent__clear {
@@ -726,7 +729,7 @@
 }
 
 @media (max-width: 767.98px) {
-    .buyrent__toolbar-actions { 
+    .buyrent__toolbar-actions {
         flex-direction: row;
         align-items: stretch;
         gap: 0.75rem;
@@ -778,6 +781,8 @@
 
 .value-section__container {
     max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 /* Rounded White Inner Container Card */
@@ -940,7 +945,7 @@
 
 @media (max-width: 575.98px) {
     .value-section {
-        padding: 1rem 0 3.5rem ;
+        padding: 1rem 0 3.5rem;
     }
 
     .value-section__card {
@@ -981,6 +986,8 @@
 
 .consultation-section__container {
     max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 /* Centered Header */
