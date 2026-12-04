@@ -32,9 +32,9 @@
 
 /* Solid Dark Pill CTA ("Get In Touch") matching image_45c98a.png */
 .site-header--light .btn-crestbourne--pill {
-    background-color: var(--color-dark);
+    /* background-color: var(--color-dark);
     border-color: var(--color-dark);
-    color: var(--color-primary);
+    color: var(--color-primary); */
 }
 
 .site-header--light .btn-crestbourne--pill:hover {

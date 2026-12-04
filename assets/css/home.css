@@ -208,29 +208,24 @@
         padding-top: calc(var(--header-height) + 2.75rem);
         padding-bottom: 7.5rem;
     }
-
     .hero-section__eyebrow {
         letter-spacing: 0.18em;
-        margin-bottom: 1rem;
+        margin-bottom: 0.5rem;
     }
- 
     .hero-section__actions {
         flex-direction: column;
         align-items: flex-start;
         gap: 1.5rem;
     }
-
     .media-pill__play-btn {
         width: 60px;
         height: 60px;
     }
-
     .media-pill {
         width: 210px;
         height: 75px;
     }
 }
-
 /* ==========================================================================
    FLOATING CIRCULAR "SPEAK TO AN ADVISOR" BADGE (FIGMA GLASSMORPHIC STYLE)
    ========================================================================== */
