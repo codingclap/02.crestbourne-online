@@ -4,24 +4,11 @@
     const root = document.getElementById('offplan');
     if (!root) return;
 
-    const INITIAL_BATCH_SIZE = 3; // 3 tiles loaded by default initially
-    const BATCH_SIZE = 3;         // 3 tiles loaded per subsequent scroll batch
-    const LOAD_DELAY_MS = 800;    // Visible waiting delay (ms) before next batch mounts
-
-    const PROJECTS = [
-        { id: 1, tag: 'For Sale', unit: 'Sensational Large Mansion', name: 'Overlooking the City', price: 49285000, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Emaar', beds: 4, baths: 3, size: 8335, theme: 'sand', img: 'assets/images/offplan/sensational-large-mansion-overlooking-the-city-2.webp', url: 'https://codingclap.github.io/02.crestbourne-online/contact.html#' },
-        { id: 2, tag: 'Commercial', unit: 'Sensational Large Mansion', name: 'Overlooking the City', price: 49285000, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Emaar', beds: 4, baths: 3, size: 8335, theme: 'night', img: 'assets/images/offplan/sensational-large-mansion-overlooking-the-city.webp', url: 'https://codingclap.github.io/02.crestbourne-online/contact.html#' },
-        { id: 3, tag: 'For Sale', unit: 'DAMAC', name: 'Riverside Views', price: 1365000, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Damac', beds: 4, baths: 3, size: 8335, theme: 'dusk', img: 'assets/images/offplan/DAMAC-riverside-views.webp', url: 'https://codingclap.github.io/02.crestbourne-online/contact.html#' },
-        { id: 4, tag: 'For Sale', unit: 'Apartment in', name: 'Eltera Views', price: 2265828.00, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Eltera', beds: 4, baths: 3, size: 8335, theme: 'interior', img: 'assets/images/offplan/apartment-in-eltera-views.webp', url: 'https://codingclap.github.io/02.crestbourne-online/contact.html#' },
-        { id: 5, tag: 'For Sale', unit: 'Studio', name: 'Binghatti Flare', price: 856000, type: 'Apartments', area: 'Business Bay', dev: 'Binghatti', beds: 4, baths: 3, size: 8335, theme: 'night', img: 'assets/images/offplan/studio-binghatti-flare.webp', url: 'https://codingclap.github.io/02.crestbourne-online/contact.html#' },
-        { id: 6, tag: 'For Sale', unit: '1 BR', name: 'Binghatti Skyfall', price: 1300000, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Binghatti', beds: 4, baths: 3, size: 8335, theme: 'haze', img: 'assets/images/offplan/1br-binghatti-skyfall.webp', url: 'https://codingclap.github.io/02.crestbourne-online/contact.html#' },
-        { id: 7, tag: 'For Sale', unit: 'Sensational Large Mansion', name: 'Overlooking the City', price: 49285000, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Emaar', beds: 4, baths: 3, size: 8335, theme: 'sand', img: 'assets/images/offplan/sensational-large-mansion-overlooking-the-city-2.webp', url: 'https://codingclap.github.io/02.crestbourne-online/contact.html#' },
-        { id: 8, tag: 'Commercial', unit: 'Sensational Large Mansion', name: 'Overlooking the City', price: 49285000, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Emaar', beds: 4, baths: 3, size: 8335, theme: 'night', img: 'assets/images/offplan/sensational-large-mansion-overlooking-the-city.webp', url: 'https://codingclap.github.io/02.crestbourne-online/contact.html#' },
-        { id: 9, tag: 'For Sale', unit: 'DAMAC', name: 'Riverside Views', price: 1365000, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Damac', beds: 4, baths: 3, size: 8335, theme: 'dusk', img: 'assets/images/offplan/DAMAC-riverside-views.webp', url: 'https://codingclap.github.io/02.crestbourne-online/contact.html#' },
-        { id: 10, tag: 'For Sale', unit: 'Apartment in', name: 'Eltera Views', price: 2265828.00, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Eltera', beds: 4, baths: 3, size: 8335, theme: 'interior', img: 'assets/images/offplan/apartment-in-eltera-views.webp', url: 'https://codingclap.github.io/02.crestbourne-online/contact.html#' },
-        { id: 11, tag: 'For Sale', unit: 'Studio', name: 'Binghatti Flare', price: 856000, type: 'Apartments', area: 'Business Bay', dev: 'Binghatti', beds: 4, baths: 3, size: 8335, theme: 'night', img: 'assets/images/offplan/studio-binghatti-flare.webp', url: 'https://codingclap.github.io/02.crestbourne-online/contact.html#' },
-        { id: 12, tag: 'For Sale', unit: '1 BR', name: 'Binghatti Skyfall', price: 1300000, type: 'Apartments', area: 'Dubai Creek Harbour', dev: 'Binghatti', beds: 4, baths: 3, size: 8335, theme: 'haze', img: 'assets/images/offplan/1br-binghatti-skyfall.webp', url: 'https://codingclap.github.io/02.crestbourne-online/contact.html#' }
-    ];
+    const DATA_URL = root.dataset.source || 'assets/data/offplan.json';
+    const INITIAL_BATCH_SIZE = 3; // 3 rows of 3 tiles on initial load
+    const BATCH_SIZE = 3;         // 3 rows per scroll batch (45 batches max for 400 items)
+    const LOAD_DELAY_MS = 300;    // Snappy transition without sluggish 800ms stalls
+    const SEARCH_DEBOUNCE_MS = 200;
 
     const FIELDS = {
         type: {
@@ -38,6 +25,7 @@
             placeholder: 'All Listings',
             options: [
                 ['', 'All Listings'],
+                ['Offplan', 'Offplan'],
                 ['For Sale', 'For Sale'],
                 ['Commercial', 'Commercial']
             ]
@@ -53,22 +41,52 @@
         }
     };
 
+    const $ = (s, r = document) => r.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmt = n => new Intl.NumberFormat('en-US').format(Number(n) || 0);
+
+    // Hydrate initial filter state from URL query params (shareable links)
+    const params = new URLSearchParams(window.location.search);
     const initialState = () => ({
-        q: '',
-        type: '',
-        tag: '',
-        sort: 'newest'
+        q: params.get('q') || '',
+        type: params.get('type') || '',
+        tag: params.get('tag') || '',
+        sort: params.get('sort') || 'newest'
     });
     const state = initialState();
 
+    let allProjects = [];
     let currentList = [];
     let renderedCount = 0;
     let isLoadingMore = false;
     let loadTimer = null;
+    let searchTimer = null;
 
-    const $ = (s, r = document) => r.querySelector(s);
-    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const fmt = n => new Intl.NumberFormat('en-US').format(n);
+    /* ---------- Pre-index 400+ Records for Fast Filtering ---------- */
+    function normalizeProjects(rawList) {
+        return rawList.map((p, index) => {
+            const tag = p.tag || 'For Sale';
+            return {
+                ...p,
+                id: Number(p.id) || index + 1,
+                price: Number(p.price) || 0,
+                tag,
+                // Pre-computed search string avoids string concatenation during typing
+                _haystack: `${tag} ${p.unit || ''} ${p.name || ''} ${p.dev || ''} ${p.area || ''} ${p.type || ''}`.toLowerCase()
+            };
+        });
+    }
+
+    function syncURL() {
+        const url = new URL(window.location.href);
+        ['q', 'type', 'tag'].forEach(k => {
+            if (state[k]) url.searchParams.set(k, state[k]);
+            else url.searchParams.delete(k);
+        });
+        if (state.sort && state.sort !== 'newest') url.searchParams.set('sort', state.sort);
+        else url.searchParams.delete('sort');
+        window.history.replaceState(null, '', url);
+    }
 
     /* ---------- Accessible Dropdown Component ---------- */
     const registry = {};
@@ -81,6 +99,8 @@
     function createDropdown(el) {
         const key = el.dataset.key;
         const cfg = FIELDS[key];
+        if (!cfg) return;
+
         const variant = el.dataset.variant || 'light';
         const uid = `dropdown-${key}-${(registry[key] = registry[key] || []).length}`;
 
@@ -172,37 +192,37 @@
     });
 
     /* ---------- Filtering & Sorting ---------- */
-    function matches(p) {
-        if (state.q) {
-            const hay = `${p.tag || 'For Sale'} ${p.unit} ${p.name} ${p.dev} ${p.area} ${p.type}`.toLowerCase();
-            if (!hay.includes(state.q.toLowerCase().trim())) return false;
-        }
-        if (state.type && p.type !== state.type) return false;
-        if (state.tag && (p.tag || 'For Sale').toLowerCase() !== state.tag.toLowerCase()) return false;
-        return true;
-    }
+    function filterAndSort() {
+        const query = state.q.toLowerCase().trim();
+        const typeFilter = state.type;
+        const tagFilter = state.tag.toLowerCase();
 
-    function sortProjects(items) {
-        const copy = [...items];
-        if (state.sort === 'newest') copy.sort((a, b) => b.id - a.id);
-        else if (state.sort === 'oldest') copy.sort((a, b) => a.id - b.id);
-        else if (state.sort === 'price_asc') copy.sort((a, b) => a.price - b.price);
-        else if (state.sort === 'price_desc') copy.sort((a, b) => b.price - a.price);
-        return copy;
+        const filtered = allProjects.filter(p => {
+            if (query && !p._haystack.includes(query)) return false;
+            if (typeFilter && p.type !== typeFilter) return false;
+            if (tagFilter && p.tag.toLowerCase() !== tagFilter) return false;
+            return true;
+        });
+
+        if (state.sort === 'newest') filtered.sort((a, b) => b.id - a.id);
+        else if (state.sort === 'oldest') filtered.sort((a, b) => a.id - b.id);
+        else if (state.sort === 'price_asc') filtered.sort((a, b) => a.price - b.price);
+        else if (state.sort === 'price_desc') filtered.sort((a, b) => b.price - a.price);
+
+        return filtered;
     }
 
     function cardHTML(p, i) {
         const media = p.img
-            ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" draggable="false">`
+            ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" decoding="async" draggable="false">`
             : `<div class="card__ph card__ph--${esc(p.theme)}" role="img" aria-label="${esc(p.name)} image placeholder"></div>`;
         const beds = p.beds === 0 ? 'Studio' : p.beds;
-        const badge = p.tag || 'For Sale';
 
         return `
-        <article class="card" style="--i:${i}" data-aos="fade-up" data-aos-delay="${i * 100}">
+        <article class="card" style="--i:${i}" data-aos="fade-up" data-aos-delay="${(i % 3) * 80}">
             <div class="card__media">
                 ${media}
-                <span class="card__tag">${esc(badge)}</span>
+                <span class="card__tag">${esc(p.tag)}</span>
             </div>
             <div class="card__body">
                 <p class="card__price">AED ${fmt(p.price)}</p>
@@ -230,18 +250,10 @@
         countEl.textContent = `Showing ${renderedCount} of ${currentList.length} project${currentList.length === 1 ? '' : 's'}`;
     }
 
-    function isNextRowHalfVisible() {
-        const lastCard = grid.lastElementChild;
-        if (!lastCard) return false;
-        const rect = lastCard.getBoundingClientRect();
-        const halfTileHeight = (rect.height || 380) * 0.5;
-        return rect.bottom <= window.innerHeight - halfTileHeight;
-    }
-
     function isSentinelNearOrAboveFold() {
-        if (!sentinel) return isNextRowHalfVisible();
+        if (!sentinel) return false;
         const rect = sentinel.getBoundingClientRect();
-        return rect.top <= window.innerHeight + 250;
+        return rect.top <= window.innerHeight + 350;
     }
 
     function renderBatch(batchSize) {
@@ -252,7 +264,7 @@
         renderedCount += nextSlice.length;
         updateCounter();
 
-        if (window.AOS) window.AOS.refreshHard();
+        if (window.AOS) window.AOS.refresh();
         if (loaderEl) loaderEl.hidden = true;
         isLoadingMore = false;
 
@@ -280,20 +292,20 @@
     function apply() {
         clearTimeout(loadTimer);
         isLoadingMore = false;
-        currentList = sortProjects(PROJECTS.filter(matches));
+        syncURL();
+        currentList = filterAndSort();
         renderedCount = 0;
         grid.innerHTML = '';
 
         if (loaderEl) loaderEl.hidden = true;
         if (endEl) endEl.hidden = true;
-        empty.hidden = currentList.length > 0;
+        if (empty) empty.hidden = currentList.length > 0;
 
         if (currentList.length === 0) {
             updateCounter();
             return;
         }
 
-        // Load first 3 tiles immediately by default; subsequent batches wait LOAD_DELAY_MS
         appendNextBatch(false, INITIAL_BATCH_SIZE);
     }
 
@@ -306,35 +318,57 @@
 
     if (sentinel && 'IntersectionObserver' in window) {
         const sentinelObserver = new IntersectionObserver(entries => {
-            if (entries[0].isIntersecting) {
-                checkInfiniteScroll();
-            }
-        }, { rootMargin: '250px 0px 250px 0px' });
-
+            if (entries[0].isIntersecting) checkInfiniteScroll();
+        }, { rootMargin: '350px 0px 350px 0px' });
         sentinelObserver.observe(sentinel);
     }
 
     window.addEventListener('scroll', checkInfiniteScroll, { passive: true });
     window.addEventListener('resize', checkInfiniteScroll, { passive: true });
 
-    /* ---------- Wire Up ---------- */
+    /* ---------- Wire Up Controls & Load 400+ Dataset ---------- */
     root.querySelectorAll('[data-key]').forEach(createDropdown);
 
     const input = document.getElementById('offplanQ');
-    input.addEventListener('input', () => {
-        state.q = input.value;
-        apply();
-    });
+    if (input) {
+        input.value = state.q;
+        input.addEventListener('input', () => {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => {
+                state.q = input.value;
+                apply();
+            }, SEARCH_DEBOUNCE_MS);
+        });
+    }
 
-    document.getElementById('offplanForm').addEventListener('submit', e => e.preventDefault());
+    document.getElementById('offplanForm')?.addEventListener('submit', e => e.preventDefault());
 
-    document.getElementById('offplanReset').addEventListener('click', () => {
-        Object.assign(state, initialState());
-        input.value = '';
+    document.getElementById('offplanReset')?.addEventListener('click', () => {
+        Object.assign(state, { q: '', type: '', tag: '', sort: 'newest' });
+        if (input) input.value = '';
         allDropdowns.forEach(d => { d.render(); d.close(false); });
         apply();
     });
 
-    // Load the first 3 tiles by default on page load
-    apply();
+    async function init() {
+        if (loaderEl) loaderEl.hidden = false;
+        try {
+            // Supports inline window.OFFPLAN_PROJECTS (e.g., from WordPress/PHP) OR external JSON file
+            const rawData = Array.isArray(window.OFFPLAN_PROJECTS)
+                ? window.OFFPLAN_PROJECTS
+                : await fetch(DATA_URL).then(res => {
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    return res.json();
+                });
+
+            allProjects = normalizeProjects(rawData);
+            apply();
+        } catch (err) {
+            console.error('Failed to load projects:', err);
+            if (loaderEl) loaderEl.hidden = true;
+            if (empty) empty.hidden = false;
+        }
+    }
+
+    init();
 })();
