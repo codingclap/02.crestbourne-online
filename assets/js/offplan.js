@@ -212,14 +212,42 @@
         return filtered;
     }
 
+    /* ---------- Card Template (With Image Slider Support) ---------- */
     function cardHTML(p, i) {
-        const media = p.img
-            ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" decoding="async" draggable="false">`
-            : `<div class="card__ph card__ph--${esc(p.theme)}" role="img" aria-label="${esc(p.name)} image placeholder"></div>`;
+        const imgs = Array.isArray(p.images) && p.images.length
+            ? p.images
+            : (p.img ? [p.img] : []);
+
+        let media;
+        if (imgs.length > 1) {
+            const slides = imgs.map((src, idx) => `
+                <div class="card__slide">
+                    <img src="${esc(src)}" alt="${esc(p.unit || p.name)} view ${idx + 1}" loading="lazy" decoding="async" draggable="false">
+                </div>`).join('');
+            const dots = imgs.map((_, idx) => `
+                <button type="button" class="card__dot${idx === 0 ? ' is-active' : ''}" data-slide-to="${idx}" aria-label="Slide ${idx + 1}"></button>`).join('');
+
+            media = `
+                <div class="card__slider" data-index="0" data-total="${imgs.length}">
+                    <div class="card__track">${slides}</div>
+                    <button type="button" class="card__nav card__nav--prev" data-slide-dir="-1" aria-label="Previous image">
+                        <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <button type="button" class="card__nav card__nav--next" data-slide-dir="1" aria-label="Next image">
+                        <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                    <div class="card__dots">${dots}</div>
+                </div>`;
+        } else if (imgs.length === 1) {
+            media = `<img src="${esc(imgs[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async" draggable="false">`;
+        } else {
+            media = `<div class="card__ph card__ph--${esc(p.theme)}" role="img" aria-label="${esc(p.name)} image placeholder"></div>`;
+        }
+
         const beds = p.beds === 0 ? 'Studio' : p.beds;
 
         return `
-        <article class="card" style="--i:${i}" data-aos="fade-up" data-aos-delay="${(i % 3) * 80}">
+        <article class="card" data-id="${p.id}" style="--i:${i}" data-aos="fade-up" data-aos-delay="${(i % 3) * 80}">
             <div class="card__media">
                 ${media}
                 <span class="card__tag">${esc(p.tag)}</span>
@@ -308,6 +336,129 @@
 
         appendNextBatch(false, INITIAL_BATCH_SIZE);
     }
+
+    /* ---------- Tile Slider & Inquiry Modal Logic ---------- */
+    const modal = document.getElementById('offplanModal');
+    const leadForm = document.getElementById('offplanLeadForm');
+    const leadStatus = document.getElementById('leadFormStatus');
+
+    function goToSlide(slider, nextIdx) {
+        const total = Number(slider.dataset.total) || 1;
+        const target = (nextIdx + total) % total;
+        slider.dataset.index = String(target);
+        const track = slider.querySelector('.card__track');
+        if (track) track.style.transform = `translateX(-${target * 100}%)`;
+        slider.querySelectorAll('.card__dot').forEach((d, idx) => {
+            d.classList.toggle('is-active', idx === target);
+        });
+    }
+
+    function openPropertyModal(prop) {
+        if (!modal || !prop) return;
+        const fullTitle = [prop.unit, prop.name].filter(Boolean).join(' — ');
+        const firstImg = (Array.isArray(prop.images) && prop.images[0]) || prop.img || '';
+
+        const modalImg = document.getElementById('modalPropImg');
+        if (modalImg) {
+            modalImg.src = firstImg;
+            modalImg.alt = fullTitle;
+        }
+        const modalTag = document.getElementById('modalPropTag');
+        if (modalTag) modalTag.textContent = prop.tag || 'Offplan';
+
+        const modalTitle = document.getElementById('offplanModalTitle');
+        if (modalTitle) modalTitle.textContent = fullTitle;
+
+        const modalMeta = document.getElementById('modalPropMeta');
+        if (modalMeta) modalMeta.textContent = `${prop.type} · ${prop.area}`;
+
+        const modalPrice = document.getElementById('modalPropPrice');
+        if (modalPrice) modalPrice.textContent = `AED ${fmt(prop.price)}`;
+
+        const leadId = document.getElementById('leadPropId');
+        if (leadId) leadId.value = prop.id;
+
+        const leadName = document.getElementById('leadPropName');
+        if (leadName) leadName.value = fullTitle;
+
+        const leadPrice = document.getElementById('leadPropPrice');
+        if (leadPrice) leadPrice.value = prop.price;
+
+        const leadMsg = document.getElementById('leadMsg');
+        if (leadMsg) leadMsg.value = `Hi, I'm interested in ${fullTitle} (${prop.area}) listed at AED ${fmt(prop.price)}.`;
+
+        if (leadStatus) leadStatus.textContent = '';
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        document.getElementById('leadName')?.focus();
+    }
+
+    function closePropertyModal() {
+        if (!modal || modal.hidden) return;
+        modal.hidden = true;
+        document.body.style.overflow = '';
+    }
+
+    grid?.addEventListener('click', e => {
+        // 1. Handle Slider Arrows
+        const navBtn = e.target.closest('[data-slide-dir]');
+        if (navBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const slider = navBtn.closest('.card__slider');
+            if (slider) goToSlide(slider, Number(slider.dataset.index) + Number(navBtn.dataset.slideDir));
+            return;
+        }
+
+        // 2. Handle Slider Dots
+        const dotBtn = e.target.closest('[data-slide-to]');
+        if (dotBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const slider = dotBtn.closest('.card__slider');
+            if (slider) goToSlide(slider, Number(dotBtn.dataset.slideTo));
+            return;
+        }
+
+        // 3. Handle Tile Click -> Open Popup Form
+        const card = e.target.closest('.card');
+        if (card) {
+            e.preventDefault();
+            const prop = allProjects.find(item => item.id === Number(card.dataset.id));
+            openPropertyModal(prop);
+        }
+    });
+
+    // Touch swipe support for mobile sliders
+    let touchStartX = 0;
+    grid?.addEventListener('touchstart', e => {
+        if (e.target.closest('.card__slider')) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    grid?.addEventListener('touchend', e => {
+        const slider = e.target.closest('.card__slider');
+        if (!slider || !touchStartX) return;
+        const diff = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 35) goToSlide(slider, Number(slider.dataset.index) + (diff > 0 ? 1 : -1));
+        touchStartX = 0;
+    }, { passive: true });
+
+    modal?.addEventListener('click', e => {
+        if (e.target.closest('[data-close-modal]')) closePropertyModal();
+    });
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closePropertyModal();
+    });
+
+    leadForm?.addEventListener('submit', e => {
+        e.preventDefault();
+        const payload = Object.fromEntries(new FormData(leadForm).entries());
+        console.log('Offplan Lead Payload:', payload);
+        if (leadStatus) leadStatus.textContent = 'Thank you! Our property advisor will contact you shortly.';
+        leadForm.reset();
+        setTimeout(closePropertyModal, 1600);
+    });
 
     /* ---------- Scroll & Resize Listeners ---------- */
     function checkInfiniteScroll() {

@@ -763,6 +763,255 @@
     }
 }
 
+/*===========================Offplan Slider ===========================*/
+/* ---------- Card Media Slider ---------- */
+.card {
+    cursor: pointer;
+}
+
+.card__slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.card__track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.card__slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+}
+
+.card__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: #F8F7F4;
+    color: var(--color-secondary);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.card:hover .card__nav,
+.card__nav:focus-visible {
+    opacity: 1;
+}
+
+.card__nav:hover {
+    background: #F8F7F4;
+}
+
+.card__nav--prev {
+    left: 10px;
+}
+
+.card__nav--next {
+    right: 10px;
+}
+
+.card__nav svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+}
+
+.card__dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    opacity: 0;
+    background: #f8f7f4;
+}
+
+.card:hover .card__dots,
+.card__dots:focus-visible {
+    opacity: 1;
+}
+
+.card__dot {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #1a293365;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.card__dot.is-active {
+    background: var(--color-dark);
+    transform: scale(1.25);
+}
+
+/* ---------- Popup Modal ---------- */
+.offplan-modal[hidden] {
+    display: none;
+}
+
+.offplan-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+}
+
+.offplan-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(12, 16, 20, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+.offplan-modal__dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #fff;
+    color: var(--color-dark);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+.offplan-modal__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: #f2f2f2;
+    font-size: 21px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.offplan-modal__preview {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #ececec;
+}
+
+.offplan-modal__preview img {
+    width: 88px;
+    height: 88px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.offplan-modal__tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: #f5efe6;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+}
+
+.offplan-modal__title {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+.offplan-modal__meta {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: #666;
+}
+
+.offplan-modal__price {
+    margin: 0;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.offplan-modal__field {
+    margin-bottom: 12px;
+}
+
+.offplan-modal__field label {
+    font-family: var(--font-primary);
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.offplan-modal__field input,
+.offplan-modal__field textarea {
+    font-family: var(--font-primary);
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d8d8d8;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+}
+
+.offplan-modal__submit {
+    width: 100%;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-text);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+.offplan-modal__status {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: #1b7a43;
+}
+
 
 /* ==========================================================================
    OFF-PLAN PROJECTS CATALOGUE & STATIC TILES (.offplan)
