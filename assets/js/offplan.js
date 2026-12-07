@@ -385,7 +385,7 @@
         if (leadPrice) leadPrice.value = prop.price;
 
         const leadMsg = document.getElementById('leadMsg');
-        if (leadMsg) leadMsg.value = `Hi, I'm interested in ${fullTitle} (${prop.area}) listed at AED ${fmt(prop.price)}.`;
+        if (leadMsg) leadMsg.value = `Hi, I'm interested in ${fullTitle} listed at AED ${fmt(prop.price)}.`;
 
         if (leadStatus) leadStatus.textContent = '';
         modal.hidden = false;
