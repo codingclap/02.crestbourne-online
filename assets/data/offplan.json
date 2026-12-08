@@ -15,8 +15,8 @@
         "theme": "night",
         "img": "assets/images/offplan/costamare/costa-mare-11.webp",
         "images": [
-            "assets/images/offplan/costamare/costamare-interior-3.webp",
             "assets/images/offplan/costamare/costa-mare-2.webp",
+            "assets/images/offplan/costamare/costamare-interior-3.webp",
             "assets/images/offplan/costamare/costamare-interior-4.webp",
             "assets/images/offplan/costamare/costa-mare-1.webp"
         ],
@@ -147,7 +147,7 @@
         "theme": "night",
         "img": "assets/images/offplan/costamare/costa-mare-5.webp",
         "images": [
-            "assets/images/offplan/costamare/costamare-interior-2.webp",
+            "assets/images/offplan/costamare/costamare-interior-4.webp",
             "assets/images/offplan/costamare/costa-mare-3.webp",
             "assets/images/offplan/costamare/costamare-interior-1.webp",
             "assets/images/offplan/costamare/costa-mare-4.webp"
@@ -191,8 +191,8 @@
         "theme": "dusk",
         "img": "assets/images/offplan/costamare/costa-mare-3.webp",
         "images": [
-            "assets/images/offplan/costamare/costamare-interior-4.webp",
             "assets/images/offplan/costamare/costa-mare-7.webp",
+            "assets/images/offplan/costamare/costamare-interior-7.webp",
             "assets/images/offplan/costamare/costamare-interior-5.webp",
             "assets/images/offplan/costamare/costa-mare-8.webp"
         ],
@@ -213,9 +213,9 @@
         "theme": "night",
         "img": "assets/images/offplan/costamare/costa-mare-2.webp",
         "images": [
-            "assets/images/offplan/costamare/costamare-interior-4.webp",
-            "assets/images/offplan/costamare/costa-mare-4.webp",
             "assets/images/offplan/costamare/costamare-interior-5.webp",
+            "assets/images/offplan/costamare/costa-mare-4.webp",
+            "assets/images/offplan/costamare/costamare-interior-6.webp",
             "assets/images/offplan/costamare/costa-mare-6.webp"
         ],
         "url": "https://codingclap.github.io/02.crestbourne-online/contact.html#"
@@ -281,7 +281,7 @@
         "img": "assets/images/offplan/eltieraviews/eltiera-views-13.webp",
         "images": [
             "assets/images/offplan/eltieraviews/eltiera-views-18.webp",
-            "assets/images/offplan/eltieraviews/eltiera-views-10.webp",
+            "assets/images/offplan/eltieraviews/eltiera-views-12.webp",
             "assets/images/offplan/eltieraviews/eltiera-views-15.webp",
             "assets/images/offplan/eltieraviews/eltiera-views-20.webp"
         ],
@@ -324,10 +324,10 @@
         "theme": "dusk",
         "img": "assets/images/offplan/eltieraviews/eltiera-views-15.webp",
         "images": [
-            "assets/images/offplan/eltieraviews/eltiera-views-26.webp",
-            "assets/images/offplan/eltieraviews/eltiera-views-12.webp",
             "assets/images/offplan/eltieraviews/eltiera-views-18.webp",
-            "assets/images/offplan/eltieraviews/eltiera-views-10.webp"
+            "assets/images/offplan/eltieraviews/eltiera-views-12.webp",
+            "assets/images/offplan/eltieraviews/eltiera-views-16.webp",
+            "assets/images/offplan/eltieraviews/eltiera-views-14.webp"
         ],
         "url": "https://codingclap.github.io/02.crestbourne-online/contact.html#"
     },
@@ -459,7 +459,7 @@
             "assets/images/offplan/eltieraviews/eltiera-views-17.webp",
             "assets/images/offplan/eltieraviews/eltiera-views-16.webp",
             "assets/images/offplan/eltieraviews/eltiera-views-14.webp",
-            "assets/images/offplan/eltieraviews/eltiera-views-11.webp"
+            "assets/images/offplan/eltieraviews/eltiera-views-18.webp"
         ],
         "url": "https://codingclap.github.io/02.crestbourne-online/contact.html#"
     },
@@ -500,10 +500,10 @@
         "theme": "sand",
         "img": "assets/images/offplan/eltieraviews/eltiera-views-23.webp",
         "images": [
-            "assets/images/offplan/eltieraviews/eltiera-views-13.webp",
+            "assets/images/offplan/eltieraviews/eltiera-views-14.webp",
             "assets/images/offplan/eltieraviews/eltiera-views-15.webp",
             "assets/images/offplan/eltieraviews/eltiera-views-18.webp",
-            "assets/images/offplan/eltieraviews/eltiera-views-10.webp"
+            "assets/images/offplan/eltieraviews/eltiera-views-12.webp"
         ],
         "url": "https://codingclap.github.io/02.crestbourne-online/contact.html#"
     },
@@ -589,7 +589,7 @@
         "theme": "dusk",
         "img": "assets/images/offplan/everlyplace/everly-place-1.webp",
         "images": [
-            "assets/images/offplan/everlyplace/everly-place-8.webp",
+            "assets/images/offplan/everlyplace/everly-place-1.webp",
             "assets/images/offplan/everlyplace/everly-place-6.webp",
             "assets/images/offplan/everlyplace/everly-place-7.webp",
             "assets/images/offplan/everlyplace/everly-place-2.webp"
@@ -633,7 +633,7 @@
         "theme": "sand",
         "img": "assets/images/offplan/everlyplace/everly-place-7.webp",
         "images": [
-            "assets/images/offplan/everlyplace/everly-place-3.webp",
+            "assets/images/offplan/everlyplace/everly-place-6.webp",
             "assets/images/offplan/everlyplace/everly-place-1.webp",
             "assets/images/offplan/everlyplace/everly-place-4.webp",
             "assets/images/offplan/everlyplace/everly-place-2.webp"
@@ -655,7 +655,7 @@
         "theme": "dusk",
         "img": "assets/images/offplan/everlyplace/everly-place-8.webp",
         "images": [
-            "assets/images/offplan/everlyplace/everly-place-8.webp",
+            "assets/images/offplan/everlyplace/everly-place-2.webp",
             "assets/images/offplan/everlyplace/everly-place-4.webp",
             "assets/images/offplan/everlyplace/everly-place-3.webp",
             "assets/images/offplan/everlyplace/everly-place-5.webp"
@@ -677,7 +677,7 @@
         "theme": "night",
         "img": "assets/images/offplan/everlyplace/everly-place-2.webp",
         "images": [
-            "assets/images/offplan/everlyplace/everly-place-2.webp",
+            "assets/images/offplan/everlyplace/everly-place-8.webp",
             "assets/images/offplan/everlyplace/everly-place-3.webp",
             "assets/images/offplan/everlyplace/everly-place-4.webp",
             "assets/images/offplan/everlyplace/everly-place-1.webp"
